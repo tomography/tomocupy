@@ -79,7 +79,7 @@ Installation for development
 
     (base)$ conda activate tomocupy
 
-5*. (If needed) Install meta for supporting hdf meta data writer used by option: --save-format h5
+5*. (If needed) Install meta for supporting hdf meta data writer used by options: --save-format h5, h5links, h5sino
 
 ::
 
@@ -253,7 +253,7 @@ Match the ``cuda-version`` value to what ``nvidia-smi`` reports as the maximum s
 
 **Runtime crash: HDF5 BlockingIOError when writing output on NFS**
 
-When the reconstruction output (``--save-format h5``, ``h5nolinks``, or ``h5sino``, including the default ``h5nolinks``) is written to an NFS-mounted directory such as ``/data2/2BM/...``, the writer can fail with::
+When the reconstruction output (``--save-format h5``, ``h5links``, or ``h5sino``, including the default ``h5``) is written to an NFS-mounted directory such as ``/data2/2BM/...``, the writer can fail with::
 
     BlockingIOError: [Errno 11] Unable to synchronously create file
       (unable to lock file, errno = 11, error message = 'Resource temporarily unavailable')

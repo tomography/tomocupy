@@ -72,6 +72,20 @@ def list_of_ints(arg):
     else:
         return [int(arg)]
 
+def save_format(arg):
+    """Normalize --save-format, mapping deprecated spellings onto current ones.
+
+    'h5nolinks' was the old name for what is now simply 'h5' (one
+    self-contained HDF5 file). It is still accepted, but undocumented, so that
+    commands recorded in older rec_line.txt sidecars and in the 'command'
+    attribute of older reconstructions keep replaying.
+    """
+    if arg == 'h5nolinks':
+        log.warning("--save-format h5nolinks is deprecated and will be "
+                    "removed; it is now spelled 'h5'. Continuing with 'h5'.")
+        return 'h5'
+    return arg
+
 def default_parameter(func, param):
     """Get the default value for a function parameter.
 
@@ -481,10 +495,14 @@ SECTIONS['output'] ={
         'choices': ['float32', 'float16'],
         'help': "Data type used for reconstruction. Note float16 works with power of 2 sizes.", },
     'save-format': {
-        'default': 'h5nolinks',
-        'type': str,
-        'help': "Output format",
-        'choices': ['tiff', 'h5', 'h5sino', 'h5nolinks', 'zarr']},
+        'default': 'h5',
+        'type': save_format,
+        'help': "Output format. 'h5': a single self-contained HDF5 file. "
+                "'h5links': one HDF5 file per chunk in a sibling _parts/ "
+                "directory, plus a virtual dataset pointing at them. "
+                "'tiff': one tiff per slice. 'h5sino': sinograms as a virtual "
+                "dataset. 'zarr': a zarr store.",
+        'choices': ['tiff', 'h5', 'h5links', 'h5sino', 'zarr']},
     'zarr-compression': {
         'default': 'blosclz',
         'type': str,

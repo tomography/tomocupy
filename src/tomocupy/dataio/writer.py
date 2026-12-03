@@ -133,9 +133,9 @@ class Writer():
                 args.file_name)+'_rec/'+os.path.basename(args.file_name)[:-3]+'_rec'
         else:
             fnameout = str(args.out_path_name)
-        if args.save_format in ('h5', 'h5nolinks', 'h5sino'):
-            # output is a .h5 file (with a sibling _parts/ dir for h5/h5sino);
-            # only the parent directory is needed
+        if args.save_format in ('h5', 'h5links', 'h5sino'):
+            # output is a .h5 file (with a sibling _parts/ dir for
+            # h5links/h5sino); only the parent directory is needed
             parent_dir = os.path.dirname(fnameout)
             if parent_dir and not os.path.exists(parent_dir):
                 os.makedirs(parent_dir)
@@ -151,8 +151,8 @@ class Writer():
             # if save results as tiff
             fnameout += '/recon'
 
-        elif args.save_format == 'h5':
-            # if save results as h5 virtual datasets
+        elif args.save_format == 'h5links':
+            # if save results as h5 virtual datasets backed by _parts/p*.h5
             fnameout += '.h5'
             # Recon volume z-dim: lamino runs produce params.rh slices (set by
             # reader.init_sizes_lamino when args.lamino_angle != 0);
@@ -192,7 +192,8 @@ class Writer():
             config.update_hdf_process(
                 fnameout, args, sections=config.RECON_STEPS_PARAMS)
 
-        elif args.save_format == 'h5nolinks':
+        elif args.save_format == 'h5':
+            # if save results as a single self-contained h5 file
             fnameout += '.h5'
             h5w = h5py.File(fnameout, "w")
             # Recon volume z-dim: lamino runs produce params.rh slices (set by
@@ -262,7 +263,7 @@ class Writer():
             log.info(f"ZARR chunk structure: {args.zarr_chunk}")
 
         # CLI invocation log, sibling to the output.
-        # For h5/h5nolinks the command line is already stored as an attribute
+        # For h5/h5links the command line is already stored as an attribute
         # of /exchange/data, so the sidecar txt is redundant and skipped.
         if args.save_format == 'tiff':
             rec_line_path = os.path.dirname(fnameout) + '/rec_line.txt'
@@ -318,12 +319,12 @@ class Writer():
             for kk in range(end-st):
                 fid = st+kk
                 tifffile.imwrite(f'{params.fnameout}_{fid:05}.tiff', rec[kk])
-        elif args.save_format == 'h5':
+        elif args.save_format == 'h5links':
             filename = f"{params.fnameout[:-3]}_parts/p{k:04d}.h5"
             with h5py.File(filename, "w") as fid:
                 fid.create_dataset("/exchange/data", data=rec,
                                    chunks=(1, params.n, params.n))
-        elif args.save_format == 'h5nolinks':
+        elif args.save_format == 'h5':
             self.h5w['/exchange/data'][st:end, :, :] = rec[:end-st]
         elif args.save_format == 'h5sino':
             filename = f"{params.fnameout[:-3]}_parts/p{k:04d}.h5"
