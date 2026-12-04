@@ -61,6 +61,21 @@ __docformat__ = 'restructuredtext en'
 
 log = logging.getLogger(__name__)
 
+def _warn_save_format_change(args):
+    """Flag the one-time redefinition of --save-format h5.
+
+    'h5' used to mean "virtual dataset over a sibling _parts/ directory" and
+    now means "a single self-contained file". A command line written against
+    the old meaning still runs, it just produces a different artifact, so the
+    change has to be announced rather than left silent.
+    """
+    if args.save_format == 'h5' and '--save-format' in sys.argv:
+        log.warning('--save-format h5 now writes ONE self-contained HDF5 file.')
+        log.warning('   For the previous behaviour (per-chunk files in a '
+                    'sibling _parts/ directory plus a virtual dataset) '
+                    'use --save-format h5links.')
+
+
 def _check_use_ai(args):
     if args.rotation_axis_auto != 'auto' or args.rotation_axis_method != 'ai':
         return False
@@ -241,6 +256,9 @@ def main():
     global args
     args.__dict__.update(config.parse_known_args(
         parser, subparser=True).__dict__)
+
+    if hasattr(args, 'save_format'):
+        _warn_save_format_change(args)
 
     # create logger
     try:
