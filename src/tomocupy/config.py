@@ -39,6 +39,7 @@
 # *************************************************************************** #
 
 import sys
+import re
 import argparse
 import configparser
 import logging
@@ -60,17 +61,17 @@ __docformat__ = 'restructuredtext en'
 
 log = logging.getLogger(__name__)
 
+def _split_list_arg(arg):
+    # Accept "1,2,3", "1 2 3", "[1, 2, 3]", or the str() of a Python list.
+    cleaned = arg.strip().strip('[]()').replace("'", '').replace('"', '')
+    parts = [p for p in re.split(r'[,\s]+', cleaned) if p]
+    return parts
+
 def list_of_floats(arg):
-    if ',' in arg:
-        return [float(val) for val in (arg.split(','))]
-    else:
-        return [float(arg)]
+    return [float(val) for val in _split_list_arg(arg)]
 
 def list_of_ints(arg):
-    if ',' in arg:
-        return [int(val) for val in (arg.split(','))]
-    else:
-        return [int(arg)]
+    return [int(val) for val in _split_list_arg(arg)]
 
 def save_format(arg):
     """Normalize --save-format, mapping deprecated spellings onto current ones.

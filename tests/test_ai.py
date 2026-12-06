@@ -24,21 +24,21 @@ prefix13 = f'--infer-model-path {INFER_PATH} --bin-infer-model-path {BIN_INFER_P
 prefix14 = f'--infer-model-path {INFER_PATH} --bin-infer-model-path {BIN_INFER_PATH} --reconstruction-type try --binning 1 --bin-infer-binning 1 --ai-search-method full'
 prefix15 = f'--infer-model-path {INFER_PATH} --bin-infer-model-path {BIN_INFER_PATH} --reconstruction-type try --bin-infer-binning 1 --ai-search-method full'
 cmd_dict = {
-    # f'{prefix} {prefix1}': 4,
-    # f'{prefix} {prefix2}': 5,
+    f'{prefix} {prefix1}': 4,
+    f'{prefix} {prefix2}': 5,
     f'{prefix} {prefix3}': 3,
     f'{prefix} {prefix4}': 3,
-    # f'{prefix} {prefix5}': 3,
-    # f'{prefix} {prefix6}': 2,
-    # f'{prefix} {prefix7}': 1,
-    # f'{prefix} {prefix8}': 1,
-    # f'{prefix} {prefix9}': 1,
-    # f'{prefix} {prefix10}': 1,
-    # f'{prefix} {prefix11}': 1,
-    # f'{prefix} {prefix12}': 1,
-    # f'{prefix} {prefix13}': 1,
-    # f'{prefix} {prefix14}': 1,
-    # f'{prefix} {prefix15}': 1,
+    f'{prefix} {prefix5}': 3,
+    f'{prefix} {prefix6}': 2,
+    f'{prefix} {prefix7}': 1,
+    f'{prefix} {prefix8}': 1,
+    f'{prefix} {prefix9}': 1,
+    f'{prefix} {prefix10}': 1,
+    f'{prefix} {prefix11}': 1,
+    f'{prefix} {prefix12}': 1,
+    f'{prefix} {prefix13}': 1,
+    f'{prefix} {prefix14}': 1,
+    f'{prefix} {prefix15}': 1,
 }
 
 extensions = {".npz", ".txt", ".json"}
