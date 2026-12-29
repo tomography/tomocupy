@@ -9,7 +9,7 @@ from tomocupy.global_vars import args
 
 def read_aps(fname):
 
-    _, meta_dict = dxchange.read_hdf_meta(fname)
+    meta_dict = dxchange.read_hdf_meta(fname)
 
     params_dict = {}
     for section in tomocupy.config.RECON_STEPS_PARAMS:
